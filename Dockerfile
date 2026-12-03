@@ -1,4 +1,4 @@
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.12 /uv /bin/
 
@@ -15,7 +15,7 @@ COPY LICENSE README.md ./
 COPY src src
 RUN uv sync --locked --no-dev --no-editable
 
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 LABEL org.opencontainers.image.title="LINK2AI relay" \
       org.opencontainers.image.description="Runs inside a private network and calls an application there on behalf of the LINK2AI portal" \
