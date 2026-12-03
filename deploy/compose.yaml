@@ -1,0 +1,8 @@
+services:
+  relay:
+    image: ghcr.io/link2ai-gmbh/relay:1
+    env_file: ./relay.env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
